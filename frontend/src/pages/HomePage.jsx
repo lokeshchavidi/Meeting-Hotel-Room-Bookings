@@ -3,7 +3,9 @@ import { Link, useNavigate } from 'react-router-dom'
 import { roomsApi } from '../api'
 import RoomCard from '../components/RoomCard'
 import LoadingState from '../components/LoadingState'
+import Seo, { hotelJsonLd } from '../components/Seo'
 import { AMENITIES, HERO_IMAGE, HOTEL, TESTIMONIALS } from '../data/roomPresentation'
+import { DEFAULT_SEO } from '../seo/site'
 
 export default function HomePage() {
   const navigate = useNavigate()
@@ -38,6 +40,13 @@ export default function HomePage() {
 
   return (
     <>
+      <Seo
+        title={DEFAULT_SEO.title}
+        description={DEFAULT_SEO.description}
+        path="/"
+        image={HERO_IMAGE}
+        jsonLd={hotelJsonLd()}
+      />
       <section className="hero">
         <img className="hero-image" src={HERO_IMAGE} alt="Steins hotel lobby" />
         <div className="hero-veil" />

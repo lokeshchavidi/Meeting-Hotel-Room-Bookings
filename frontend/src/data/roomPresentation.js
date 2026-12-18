@@ -56,6 +56,7 @@ export const HOTEL = {
   name: 'Steins',
   tagline: 'Private meeting suites in the heart of the city',
   hours: '09:00 — 19:00',
+  address: '12 Grand Avenue',
 }
 
 export const AMENITIES = [

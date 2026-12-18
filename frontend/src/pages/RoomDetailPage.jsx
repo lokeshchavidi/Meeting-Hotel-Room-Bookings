@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { roomsApi } from '../api'
 import LoadingState from '../components/LoadingState'
+import Seo from '../components/Seo'
 import { presentRoom } from '../data/roomPresentation'
 
 export default function RoomDetailPage() {
@@ -51,6 +52,23 @@ export default function RoomDetailPage() {
 
   return (
     <div className="page-shell detail-page">
+      <Seo
+        title={`${room.name} — ${room.type}`}
+        description={room.description}
+        path={`/rooms/${room.id}`}
+        image={room.image}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'MeetingRoom',
+          name: room.name,
+          description: room.description,
+          image: room.image,
+          occupancy: {
+            '@type': 'QuantitativeValue',
+            value: room.capacity,
+          },
+        }}
+      />
       <div className="breadcrumb">
         <Link to="/rooms">Rooms</Link>
         <span>/</span>

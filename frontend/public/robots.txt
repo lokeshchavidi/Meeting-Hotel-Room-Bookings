@@ -1,0 +1,13 @@
+# Allow Google to crawl public pages; block private app/admin areas
+User-agent: *
+Allow: /
+Allow: /rooms
+Allow: /login
+Allow: /register
+Disallow: /app
+Disallow: /admin
+Disallow: /book
+Disallow: /my-bookings
+Disallow: /schedule
+
+Sitemap: https://steins-frontend.onrender.com/sitemap.xml

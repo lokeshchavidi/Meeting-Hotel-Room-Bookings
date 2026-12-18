@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { roomsApi } from '../api'
 import RoomCard from '../components/RoomCard'
 import LoadingState from '../components/LoadingState'
+import Seo from '../components/Seo'
 import { useAuth } from '../context/AuthContext'
 
 const emptyForm = { name: '', floor: '', capacity: '' }
@@ -88,6 +89,13 @@ export default function RoomsPage() {
 
   return (
     <div className="page-shell">
+      {!isAdmin && (
+        <Seo
+          title="Meeting rooms & suites"
+          description="Explore Steins private salons, boardrooms, and grand suites. View capacity, amenities, and book your session."
+          path="/rooms"
+        />
+      )}
       <header className="page-hero">
         <p className="eyebrow">Suites</p>
         <h1>Our rooms</h1>

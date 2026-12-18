@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import Seo from '../components/Seo'
 import { useAuth } from '../context/AuthContext'
 
 export default function LoginPage() {
@@ -32,6 +33,13 @@ export default function LoginPage() {
 
   return (
     <div className="page-shell narrow auth-page">
+      <Seo
+        title="Sign in"
+        description="Sign in to Steins to book meeting suites, pay securely, and manage your reservations."
+        path="/login"
+      />
+
+
       <header className="page-hero">
         <p className="eyebrow">Welcome back</p>
         <h1>Sign in</h1>
