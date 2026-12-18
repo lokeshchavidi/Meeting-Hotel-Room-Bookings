@@ -12,9 +12,8 @@ export default function Footer() {
         <div>
           <p className="footer-label">Explore</p>
           <Link to="/rooms">Rooms</Link>
-          <Link to="/book">Reserve</Link>
-          <Link to="/schedule">Day schedule</Link>
-          <Link to="/my-bookings">My bookings</Link>
+          <Link to="/login">Sign in</Link>
+          <Link to="/register">Register</Link>
         </div>
         <div>
           <p className="footer-label">Visit</p>

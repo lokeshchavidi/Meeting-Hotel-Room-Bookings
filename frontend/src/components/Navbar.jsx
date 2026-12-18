@@ -28,7 +28,6 @@ export default function Navbar() {
     links = [
       { to: '/', label: 'Home', end: true },
       { to: '/rooms', label: 'Rooms' },
-      { to: '/login', label: 'Sign in' },
     ]
   }
 
@@ -54,57 +53,90 @@ export default function Navbar() {
 
   const homeTo = isAuthenticated ? (isAdmin ? '/admin' : '/app') : '/'
 
-  return (
-    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
-      <div className="site-header-inner">
-        <Link to={homeTo} className="brand" onClick={() => setOpen(false)}>
-          <span className="brand-mark" aria-hidden="true" />
-          <span>
-            <strong>{HOTEL.name}</strong>
-            <small>
-              {isAuthenticated ? (isAdmin ? 'Admin console' : 'Guest portal') : 'Meeting Suites'}
-            </small>
-          </span>
-        </Link>
+  const navLinks = (
+    <>
+      {links.map((link) => (
+        <NavLink
+          key={link.to}
+          to={link.to}
+          end={link.end}
+          onClick={() => setOpen(false)}
+          className={({ isActive }) => (isActive ? 'nav-item is-active' : 'nav-item')}
+        >
+          {link.label}
+        </NavLink>
+      ))}
 
+      {isAuthenticated ? (
+        <div className="nav-auth-block">
+          <span className="nav-user">{user?.fullName}</span>
+          <button type="button" className="btn ghost nav-cta" onClick={handleLogout}>
+            Sign out
+          </button>
+        </div>
+      ) : (
+        <div className="nav-auth-block">
+          <Link to="/login" className="btn ghost nav-cta" onClick={() => setOpen(false)}>
+            Sign in
+          </Link>
+          <Link to="/register" className="btn gold nav-cta" onClick={() => setOpen(false)}>
+            Register
+          </Link>
+        </div>
+      )}
+    </>
+  )
+
+  return (
+    <>
+      <header
+        className={`site-header ${scrolled ? 'is-scrolled' : ''} ${open ? 'menu-open' : ''}`}
+      >
+        <div className="site-header-inner">
+          <Link to={homeTo} className="brand" onClick={() => setOpen(false)}>
+            <span className="brand-mark" aria-hidden="true" />
+            <span>
+              <strong>{HOTEL.name}</strong>
+              <small>
+                {isAuthenticated ? (isAdmin ? 'Admin console' : 'Guest portal') : 'Meeting Suites'}
+              </small>
+            </span>
+          </Link>
+
+          <button
+            type="button"
+            className={`nav-toggle ${open ? 'is-open' : ''}`}
+            aria-label="Toggle navigation"
+            aria-expanded={open}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span />
+            <span />
+          </button>
+
+          {/* Desktop nav stays in the header bar */}
+          <nav className="site-nav site-nav-desktop" aria-label="Primary">
+            {navLinks}
+          </nav>
+        </div>
+      </header>
+
+      {/* Mobile drawer must be outside header — backdrop-filter traps position:fixed */}
+      {open && (
         <button
           type="button"
-          className={`nav-toggle ${open ? 'is-open' : ''}`}
-          aria-label="Toggle navigation"
-          aria-expanded={open}
-          onClick={() => setOpen((value) => !value)}
-        >
-          <span />
-          <span />
-        </button>
-
-        <nav className={`site-nav ${open ? 'is-open' : ''}`} aria-label="Primary">
-          {links.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              end={link.end}
-              onClick={() => setOpen(false)}
-              className={({ isActive }) => (isActive ? 'nav-item is-active' : 'nav-item')}
-            >
-              {link.label}
-            </NavLink>
-          ))}
-
-          {isAuthenticated ? (
-            <>
-              <span className="nav-user">{user?.fullName?.split(' ')[0]}</span>
-              <button type="button" className="btn ghost nav-cta" onClick={handleLogout}>
-                Sign out
-              </button>
-            </>
-          ) : (
-            <Link to="/register" className="btn gold nav-cta" onClick={() => setOpen(false)}>
-              Register
-            </Link>
-          )}
-        </nav>
-      </div>
-    </header>
+          className="nav-backdrop"
+          aria-label="Close menu"
+          onClick={() => setOpen(false)}
+        />
+      )}
+      <nav
+        className={`site-nav site-nav-mobile ${open ? 'is-open' : ''}`}
+        aria-label="Mobile"
+        aria-hidden={!open}
+      >
+        {navLinks}
+      </nav>
+    </>
   )
 }
