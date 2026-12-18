@@ -24,4 +24,10 @@ export const PAYMENT_METHODS = [
     label: 'Net banking',
     hint: 'Internet banking',
   },
+  {
+    id: 'RAZORPAY',
+    label: 'Razorpay',
+    hint: 'Admin-connected gateway',
+    requiresGateway: true,
+  },
 ]

@@ -1200,6 +1200,58 @@ p {
   color: inherit;
 }
 
+.gateway-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 1.25rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+}
+
+.gateway-status.is-connected {
+  border-color: rgba(31, 107, 74, 0.35);
+  background: var(--success-bg);
+}
+
+.gateway-status strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.gateway-steps {
+  margin: 0 0 1.5rem;
+  padding-left: 1.2rem;
+  color: var(--muted);
+  display: grid;
+  gap: 0.4rem;
+}
+
+.gateway-form {
+  max-width: none;
+}
+
+.toggle-row {
+  display: flex !important;
+  align-items: center;
+  gap: 0.65rem;
+  grid-template-columns: none !important;
+}
+
+.toggle-row span {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.gateway-page.narrow {
+  max-width: 760px;
+}
+
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { adminApi } from '../api'
 import LoadingState from '../components/LoadingState'
 
@@ -44,10 +45,15 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="page-shell">
-      <header className="page-hero">
-        <p className="eyebrow">Administration</p>
-        <h1>Booking dashboard</h1>
-        <p>Monitor reservations, payments, and booking status across Steins.</p>
+      <header className="page-hero schedule-hero">
+        <div>
+          <p className="eyebrow">Administration</p>
+          <h1>Booking dashboard</h1>
+          <p>Monitor reservations, payments, and booking status across Steins.</p>
+        </div>
+        <Link className="btn gold" to="/admin/payment-gateway">
+          Payment gateway
+        </Link>
       </header>
 
       {error && <p className="alert error">{error}</p>}

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { bookingsApi, roomsApi } from '../api'
+import { bookingsApi, paymentsApi, roomsApi } from '../api'
 import LoadingState from '../components/LoadingState'
 import PaymentPicker, {
   paymentDetailsFromForm,
@@ -31,6 +31,11 @@ export default function BookRoomPage() {
   const [success, setSuccess] = useState('')
   const [saving, setSaving] = useState(false)
   const [loadingRooms, setLoadingRooms] = useState(true)
+  const [gateway, setGateway] = useState(null)
+
+  useEffect(() => {
+    paymentsApi.gatewayStatus().then(setGateway).catch(() => setGateway(null))
+  }, [])
 
   useEffect(() => {
     roomsApi
@@ -194,7 +199,7 @@ export default function BookRoomPage() {
             </label>
           </div>
 
-          <PaymentPicker form={form} setForm={setForm} amount={amount} />
+          <PaymentPicker form={form} setForm={setForm} amount={amount} gateway={gateway} />
 
           <button type="submit" className="btn gold" disabled={saving || rooms.length === 0}>
             {saving ? 'Processing payment…' : `Pay $${amount} & confirm`}

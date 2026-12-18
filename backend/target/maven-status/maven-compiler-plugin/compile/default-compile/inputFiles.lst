@@ -3,6 +3,7 @@ E:\Hotel room\backend\src\main\java\com\hotelroom\config\WebConfig.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\controller\AdminController.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\controller\AuthController.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\controller\BookingController.java
+E:\Hotel room\backend\src\main\java\com\hotelroom\controller\PaymentController.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\controller\RoomController.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\dto\AuthResponse.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\dto\BookingRequest.java
@@ -10,6 +11,8 @@ E:\Hotel room\backend\src\main\java\com\hotelroom\dto\BookingResponse.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\dto\DashboardStats.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\dto\DayScheduleResponse.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\dto\LoginRequest.java
+E:\Hotel room\backend\src\main\java\com\hotelroom\dto\PaymentGatewayRequest.java
+E:\Hotel room\backend\src\main\java\com\hotelroom\dto\PaymentGatewayResponse.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\dto\RegisterRequest.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\dto\StatusUpdateRequest.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\exception\ApiException.java
@@ -17,11 +20,14 @@ E:\Hotel room\backend\src\main\java\com\hotelroom\exception\GlobalExceptionHandl
 E:\Hotel room\backend\src\main\java\com\hotelroom\MeetingRoomBookingApplication.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\model\Booking.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\model\BookingStatus.java
+E:\Hotel room\backend\src\main\java\com\hotelroom\model\GatewayMode.java
+E:\Hotel room\backend\src\main\java\com\hotelroom\model\PaymentGatewayConfig.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\model\PaymentMethod.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\model\Role.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\model\Room.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\model\User.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\repository\BookingRepository.java
+E:\Hotel room\backend\src\main\java\com\hotelroom\repository\PaymentGatewayConfigRepository.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\repository\RoomRepository.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\repository\UserRepository.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\security\CustomUserDetailsService.java
@@ -31,4 +37,5 @@ E:\Hotel room\backend\src\main\java\com\hotelroom\security\SecurityConfig.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\security\UserPrincipal.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\service\AuthService.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\service\BookingService.java
+E:\Hotel room\backend\src\main\java\com\hotelroom\service\PaymentGatewayService.java
 E:\Hotel room\backend\src\main\java\com\hotelroom\service\RoomService.java

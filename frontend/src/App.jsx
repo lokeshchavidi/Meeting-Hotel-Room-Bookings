@@ -11,6 +11,7 @@ import MyBookingsPage from './pages/MyBookingsPage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import AdminDashboardPage from './pages/AdminDashboardPage'
+import AdminPaymentGatewayPage from './pages/AdminPaymentGatewayPage'
 import UserDashboardPage from './pages/UserDashboardPage'
 
 export default function App() {
@@ -108,6 +109,14 @@ export default function App() {
           element={
             <ProtectedRoute adminOnly>
               <DaySchedulePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/payment-gateway"
+          element={
+            <ProtectedRoute adminOnly>
+              <AdminPaymentGatewayPage />
             </ProtectedRoute>
           }
         />

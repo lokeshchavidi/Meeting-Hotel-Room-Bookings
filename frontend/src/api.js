@@ -68,4 +68,11 @@ export const adminApi = {
       method: 'PATCH',
       body: JSON.stringify({ status }),
     }),
+  getPaymentGateway: () => request('/admin/payment-gateway'),
+  savePaymentGateway: (payload) =>
+    request('/admin/payment-gateway', { method: 'PUT', body: JSON.stringify(payload) }),
+};
+
+export const paymentsApi = {
+  gatewayStatus: () => request('/payments/gateway-status'),
 };

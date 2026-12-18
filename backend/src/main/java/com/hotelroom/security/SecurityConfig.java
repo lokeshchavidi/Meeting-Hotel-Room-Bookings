@@ -37,6 +37,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/register", "/api/auth/login").permitAll()
                         .requestMatchers("/h2-console/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/rooms/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/payments/gateway-status").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/bookings/bookers").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/bookings").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")

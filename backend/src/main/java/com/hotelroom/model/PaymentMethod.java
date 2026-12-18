@@ -5,5 +5,6 @@ public enum PaymentMethod {
     PHONEPE,
     QR,
     UPI,
-    NET_BANKING
+    NET_BANKING,
+    RAZORPAY
 }

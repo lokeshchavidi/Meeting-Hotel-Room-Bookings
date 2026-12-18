@@ -15,6 +15,7 @@ export default function Navbar() {
       { to: '/admin', label: 'Dashboard', end: true },
       { to: '/admin/rooms', label: 'Rooms' },
       { to: '/admin/schedule', label: 'Schedule' },
+      { to: '/admin/payment-gateway', label: 'Payment gateway' },
     ]
   } else if (!loading && isAuthenticated) {
     links = [

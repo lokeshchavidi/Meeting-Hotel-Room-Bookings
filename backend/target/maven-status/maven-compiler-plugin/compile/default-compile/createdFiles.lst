@@ -4,7 +4,10 @@ com\hotelroom\dto\StatusUpdateRequest.class
 com\hotelroom\model\Booking.class
 com\hotelroom\repository\UserRepository.class
 com\hotelroom\repository\RoomRepository.class
+com\hotelroom\dto\PaymentGatewayRequest.class
 com\hotelroom\exception\GlobalExceptionHandler.class
+com\hotelroom\service\PaymentGatewayService.class
+com\hotelroom\model\PaymentGatewayConfig.class
 com\hotelroom\config\DataSeeder.class
 com\hotelroom\config\WebConfig.class
 com\hotelroom\security\CustomUserDetailsService.class
@@ -14,7 +17,10 @@ com\hotelroom\controller\BookingController.class
 com\hotelroom\dto\BookingResponse.class
 com\hotelroom\dto\BookingRequest.class
 com\hotelroom\security\JwtAuthFilter.class
+com\hotelroom\controller\PaymentController.class
 com\hotelroom\dto\LoginRequest.class
+com\hotelroom\model\GatewayMode.class
+com\hotelroom\repository\PaymentGatewayConfigRepository.class
 com\hotelroom\exception\ApiException.class
 com\hotelroom\model\BookingStatus.class
 com\hotelroom\security\JwtService.class
@@ -30,6 +36,7 @@ com\hotelroom\dto\AuthResponse.class
 com\hotelroom\config\WebConfig$1.class
 com\hotelroom\service\AuthService.class
 com\hotelroom\dto\DayScheduleResponse.class
+com\hotelroom\dto\PaymentGatewayResponse.class
 com\hotelroom\service\BookingService.class
 com\hotelroom\MeetingRoomBookingApplication.class
 com\hotelroom\security\UserPrincipal.class

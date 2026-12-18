@@ -17,8 +17,11 @@ const QR_PLACEHOLDER =
   <text x="90" y="172" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#667284">Steins Pay QR</text>
 </svg>`)
 
-export default function PaymentPicker({ form, setForm, amount }) {
+export default function PaymentPicker({ form, setForm, amount, gateway }) {
   const method = form.paymentMethod
+  const razorpayReady = !!gateway?.enabled
+
+  const methods = PAYMENT_METHODS.filter((item) => !item.requiresGateway || razorpayReady)
 
   return (
     <div className="payment-box">
@@ -26,10 +29,13 @@ export default function PaymentPicker({ form, setForm, amount }) {
         <h3>Payment</h3>
         <p className="amount-tag">${amount}</p>
       </div>
-      <p className="muted">Pay with card, PhonePe, QR, UPI, or internet banking.</p>
+      <p className="muted">
+        Card, PhonePe, QR, UPI, net banking
+        {razorpayReady ? `, or Razorpay (${gateway.mode})` : ''}.
+      </p>
 
       <div className="pay-methods pay-methods-5">
-        {PAYMENT_METHODS.map((item) => (
+        {methods.map((item) => (
           <label
             key={item.id}
             className={method === item.id ? 'pay-option is-active' : 'pay-option'}
@@ -109,6 +115,13 @@ export default function PaymentPicker({ form, setForm, amount }) {
           </select>
         </label>
       )}
+
+      {method === 'RAZORPAY' && (
+        <p className="muted">
+          Paying via Razorpay ({gateway?.keyId}). Merchant: {gateway?.merchantName || 'Steins'}.
+          Demo checkout confirms after save — replace with Razorpay Checkout.js when going live.
+        </p>
+      )}
     </div>
   )
 }
@@ -141,6 +154,8 @@ export function paymentDetailsFromForm(form) {
       return form.upiId
     case 'NET_BANKING':
       return `NET-${form.bank}`
+    case 'RAZORPAY':
+      return 'RAZORPAY-CHECKOUT'
     default:
       return form.paymentMethod
   }
