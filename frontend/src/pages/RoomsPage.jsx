@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react'
 import { roomsApi } from '../api'
+import RoomCard from '../components/RoomCard'
+import LoadingState from '../components/LoadingState'
+import { useAuth } from '../context/AuthContext'
 
 const emptyForm = { name: '', floor: '', capacity: '' }
 
 export default function RoomsPage() {
+  const { isAdmin } = useAuth()
   const [rooms, setRooms] = useState([])
   const [form, setForm] = useState(emptyForm)
   const [editingId, setEditingId] = useState(null)
@@ -36,6 +40,7 @@ export default function RoomsPage() {
       capacity: String(room.capacity),
     })
     setError('')
+    document.getElementById('manage-rooms')?.scrollIntoView({ behavior: 'smooth' })
   }
 
   function resetForm() {
@@ -82,104 +87,91 @@ export default function RoomsPage() {
   }
 
   return (
-    <section className="panel">
-      <div className="panel-head">
-        <div>
-          <h1>Rooms</h1>
-          <p>Manage meeting rooms — name, floor, and capacity (2–50).</p>
-        </div>
-      </div>
+    <div className="page-shell">
+      <header className="page-hero">
+        <p className="eyebrow">Suites</p>
+        <h1>Our rooms</h1>
+        <p>Discover refined meeting spaces — then manage inventory below.</p>
+      </header>
 
-      <form className="room-form" onSubmit={handleSubmit}>
-        <label>
-          Name
-          <input
-            required
-            value={form.name}
-            onChange={(e) => setForm({ ...form, name: e.target.value })}
-            placeholder="e.g. Aurora"
-          />
-        </label>
-        <label>
-          Floor
-          <input
-            required
-            type="number"
-            value={form.floor}
-            onChange={(e) => setForm({ ...form, floor: e.target.value })}
-            placeholder="1"
-          />
-        </label>
-        <label>
-          Capacity
-          <input
-            required
-            type="number"
-            min={2}
-            max={50}
-            value={form.capacity}
-            onChange={(e) => setForm({ ...form, capacity: e.target.value })}
-            placeholder="8"
-          />
-        </label>
-        <div className="form-actions">
-          <button type="submit" className="btn primary" disabled={saving}>
-            {editingId ? 'Save changes' : 'Add room'}
-          </button>
-          {editingId && (
-            <button type="button" className="btn ghost" onClick={resetForm}>
-              Cancel edit
-            </button>
+      {error && <p className="alert error">{error}</p>}
+
+      {loading ? (
+        <LoadingState label="Loading rooms…" />
+      ) : (
+        <div className="room-grid">
+          {rooms.length === 0 ? (
+            <p className="muted">No rooms yet. Add one in management.</p>
+          ) : (
+            rooms.map((room, index) => (
+              <RoomCard
+                key={room.id}
+                room={room}
+                index={index}
+                showManage={isAdmin}
+                onEdit={startEdit}
+                onDelete={handleDelete}
+              />
+            ))
           )}
         </div>
-      </form>
-
-      {error && <p className="banner error">{error}</p>}
-      {loading ? (
-        <p className="muted">Loading rooms…</p>
-      ) : (
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Floor</th>
-                <th>Capacity</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rooms.length === 0 ? (
-                <tr>
-                  <td colSpan={4} className="muted">
-                    No rooms yet. Add one above.
-                  </td>
-                </tr>
-              ) : (
-                rooms.map((room) => (
-                  <tr key={room.id}>
-                    <td>{room.name}</td>
-                    <td>{room.floor}</td>
-                    <td>{room.capacity}</td>
-                    <td className="row-actions">
-                      <button type="button" className="btn small" onClick={() => startEdit(room)}>
-                        Edit
-                      </button>
-                      <button
-                        type="button"
-                        className="btn small danger"
-                        onClick={() => handleDelete(room)}
-                      >
-                        Delete
-                      </button>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
       )}
-    </section>
+
+      {isAdmin && (
+        <section id="manage-rooms" className="manage-panel">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">Administration</p>
+              <h2>{editingId ? 'Edit suite' : 'Add a suite'}</h2>
+              <p>Names must be unique. Capacity stays between 2 and 50.</p>
+            </div>
+          </div>
+
+          <form className="luxury-form manage-form" onSubmit={handleSubmit}>
+            <label>
+              <span>Name</span>
+              <input
+                required
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                placeholder="Aurora"
+              />
+            </label>
+            <label>
+              <span>Floor</span>
+              <input
+                required
+                type="number"
+                value={form.floor}
+                onChange={(e) => setForm({ ...form, floor: e.target.value })}
+                placeholder="1"
+              />
+            </label>
+            <label>
+              <span>Capacity</span>
+              <input
+                required
+                type="number"
+                min={2}
+                max={50}
+                value={form.capacity}
+                onChange={(e) => setForm({ ...form, capacity: e.target.value })}
+                placeholder="8"
+              />
+            </label>
+            <div className="form-actions">
+              <button type="submit" className="btn gold" disabled={saving}>
+                {saving ? 'Saving…' : editingId ? 'Save changes' : 'Add room'}
+              </button>
+              {editingId && (
+                <button type="button" className="btn ghost" onClick={resetForm}>
+                  Cancel
+                </button>
+              )}
+            </div>
+          </form>
+        </section>
+      )}
+    </div>
   )
 }

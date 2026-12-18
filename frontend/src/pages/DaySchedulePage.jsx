@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { bookingsApi, roomsApi } from '../api'
+import LoadingState from '../components/LoadingState'
 
-const HOURS = Array.from({ length: 10 }, (_, i) => 9 + i) // 9 AM – 6 PM start (slots to 7 PM)
+const HOURS = Array.from({ length: 10 }, (_, i) => 9 + i)
 
 function todayIso() {
   return new Date().toISOString().slice(0, 10)
@@ -62,24 +63,26 @@ export default function DaySchedulePage() {
   }, [rooms, schedule])
 
   return (
-    <section className="panel">
-      <div className="panel-head schedule-head">
+    <div className="page-shell">
+      <header className="page-hero schedule-hero">
         <div>
+          <p className="eyebrow">Operations</p>
           <h1>Day schedule</h1>
-          <p>Rooms as rows, hourly slots from 9 AM to 7 PM.</p>
+          <p>Rooms as rows, hourly columns from 9 AM to 7 PM.</p>
         </div>
-        <label className="date-picker">
-          Date
+        <label className="date-field">
+          <span>Date</span>
           <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
         </label>
-      </div>
+      </header>
 
-      {error && <p className="banner error">{error}</p>}
+      {error && <p className="alert error">{error}</p>}
+
       {loading ? (
-        <p className="muted">Loading schedule…</p>
+        <LoadingState label="Loading schedule…" />
       ) : (
-        <div className="schedule-scroll">
-          <table className="schedule-grid">
+        <div className="timetable-shell">
+          <table className="timetable">
             <thead>
               <tr>
                 <th className="room-col">Room</th>
@@ -125,6 +128,6 @@ export default function DaySchedulePage() {
           </table>
         </div>
       )}
-    </section>
+    </div>
   )
 }

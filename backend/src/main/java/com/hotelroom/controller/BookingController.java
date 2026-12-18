@@ -2,11 +2,12 @@ package com.hotelroom.controller;
 
 import com.hotelroom.dto.BookingRequest;
 import com.hotelroom.dto.BookingResponse;
-import com.hotelroom.dto.DayScheduleResponse;
+import com.hotelroom.security.UserPrincipal;
 import com.hotelroom.service.BookingService;
 import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -24,8 +25,16 @@ public class BookingController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public BookingResponse create(@Valid @RequestBody BookingRequest request) {
-        return bookingService.create(request);
+    public BookingResponse create(
+            @Valid @RequestBody BookingRequest request,
+            @AuthenticationPrincipal UserPrincipal principal
+    ) {
+        return bookingService.create(request, principal);
+    }
+
+    @GetMapping("/mine")
+    public List<BookingResponse> mine(@AuthenticationPrincipal UserPrincipal principal) {
+        return bookingService.getMine(principal);
     }
 
     @GetMapping
@@ -52,7 +61,10 @@ public class BookingController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void cancel(@PathVariable Long id) {
-        bookingService.cancel(id);
+    public void cancel(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserPrincipal principal
+    ) {
+        bookingService.cancel(id, principal);
     }
 }

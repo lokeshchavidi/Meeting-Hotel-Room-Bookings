@@ -6,40 +6,52 @@ Web app to manage meeting rooms and book them without double-booking.
 
 ## Features
 
-1. **Rooms** — list / add / edit / delete. Unique room name; capacity 2–50.
-2. **Book a room** — form with clash messaging (HTTP 409 on overlap).
-3. **Day schedule** — date picker + grid (rooms × 9 AM–7 PM hourly slots).
-4. **My bookings** — look up by name, cancel upcoming bookings (past cannot be cancelled).
+1. **Auth** — register / login (JWT). Booking requires a signed-in user.
+2. **Rooms** — public catalog; admin can add / edit / delete (unique name; capacity 2–50).
+3. **Book a room** — paid booking (Card / UPI / Net Banking demo gateway); clash → HTTP 409.
+4. **Day schedule** — date picker + grid (rooms × 9 AM–7 PM hourly slots).
+5. **My bookings** — signed-in user’s reservations; cancel upcoming (not past).
+6. **Admin dashboard** — booking stats, status filters, confirm / complete / cancel.
 
-## Quick start
+### Demo accounts
 
-### Backend
+| Role  | Email               | Password  |
+|-------|---------------------|-----------|
+| Admin | admin@steins.hotel  | admin123  |
+| Guest | guest@steins.hotel  | guest123  |
 
-```bash
-cd backend
-mvn spring-boot:run
-```
+## Quick start (npm)
 
-API: `http://localhost:8080`  
-H2 console: `http://localhost:8080/h2-console` (JDBC URL `jdbc:h2:mem:meetingrooms`)
-
-**MySQL instead of H2:**
-
-```bash
-mvn spring-boot:run -Dspring-boot.run.profiles=mysql
-```
-
-Update credentials in `backend/src/main/resources/application-mysql.properties` if needed.
-
-### Frontend
+From the project root (first time only):
 
 ```bash
-cd frontend
-npm install
-npm run dev
+npm run install:all
 ```
 
-App: `http://localhost:5173` (proxies `/api` to the backend)
+Start **both** backend + frontend:
+
+```bash
+npm start
+```
+
+Or start separately:
+
+```bash
+npm run start:backend
+npm run start:frontend
+```
+
+- Frontend: http://localhost:5173  
+- Backend API: http://localhost:8080  
+- H2 console: http://localhost:8080/h2-console (JDBC URL `jdbc:h2:mem:meetingrooms`)
+
+**MySQL instead of H2** (see commented notes in `application.properties` / `application-mysql.properties`):
+
+```bash
+npm run start:mysql
+```
+
+Edit username/password in `backend/src/main/resources/application-mysql.properties` if needed.
 
 ## API
 

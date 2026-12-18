@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { bookingsApi } from '../api'
+import LoadingState from '../components/LoadingState'
+import { useAuth } from '../context/AuthContext'
 
 function isPastBooking(booking) {
   const end = new Date(`${booking.date}T${booking.endTime}`)
@@ -11,25 +14,16 @@ function formatWhen(booking) {
 }
 
 export default function MyBookingsPage() {
-  const [name, setName] = useState('')
-  const [bookers, setBookers] = useState([])
+  const { isAuthenticated, user } = useAuth()
   const [bookings, setBookings] = useState([])
   const [error, setError] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [queried, setQueried] = useState(false)
+  const [loading, setLoading] = useState(true)
 
-  useEffect(() => {
-    bookingsApi.bookers().then(setBookers).catch(() => {})
-  }, [])
-
-  async function loadFor(person) {
-    const trimmed = person.trim()
-    if (!trimmed) return
+  async function load() {
     setLoading(true)
     setError('')
-    setQueried(true)
     try {
-      const data = await bookingsApi.byBookedBy(trimmed)
+      const data = await bookingsApi.mine()
       setBookings(data)
     } catch (err) {
       setError(err.message)
@@ -39,112 +33,115 @@ export default function MyBookingsPage() {
     }
   }
 
-  function handleSubmit(event) {
-    event.preventDefault()
-    loadFor(name)
-  }
+  useEffect(() => {
+    if (isAuthenticated) load()
+  }, [isAuthenticated])
 
   async function handleCancel(booking) {
     if (!window.confirm(`Cancel "${booking.meetingTitle}"?`)) return
     setError('')
     try {
       await bookingsApi.cancel(booking.id)
-      await loadFor(name)
-      const updatedBookers = await bookingsApi.bookers()
-      setBookers(updatedBookers)
+      await load()
     } catch (err) {
       setError(err.message)
     }
   }
 
   const upcoming = useMemo(
-    () => bookings.filter((b) => !isPastBooking(b)),
+    () => bookings.filter((b) => !isPastBooking(b) && b.status !== 'CANCELLED'),
     [bookings],
   )
   const past = useMemo(
-    () => bookings.filter((b) => isPastBooking(b)),
+    () => bookings.filter((b) => isPastBooking(b) || b.status === 'CANCELLED'),
     [bookings],
   )
 
-  return (
-    <section className="panel">
-      <div className="panel-head">
-        <div>
+  if (!isAuthenticated) {
+    return (
+      <div className="page-shell narrow">
+        <header className="page-hero">
+          <p className="eyebrow">Guest</p>
           <h1>My bookings</h1>
-          <p>Enter your name or pick from previous bookers to see upcoming bookings.</p>
+          <p>Sign in to view and cancel your reservations.</p>
+        </header>
+        <div className="auth-gate">
+          <Link className="btn gold" to="/login" state={{ from: '/my-bookings' }}>
+            Sign in
+          </Link>
+          <Link className="btn ghost" to="/register">
+            Register
+          </Link>
         </div>
       </div>
+    )
+  }
 
-      <form className="lookup-form" onSubmit={handleSubmit}>
-        <label>
-          Your name
-          <input
-            list="booker-list"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Type or pick a name"
-            required
-          />
-          <datalist id="booker-list">
-            {bookers.map((booker) => (
-              <option key={booker} value={booker} />
-            ))}
-          </datalist>
-        </label>
-        <button type="submit" className="btn primary" disabled={loading}>
-          {loading ? 'Loading…' : 'Show bookings'}
-        </button>
-      </form>
+  return (
+    <div className="page-shell narrow">
+      <header className="page-hero">
+        <p className="eyebrow">Guest</p>
+        <h1>My bookings</h1>
+        <p>Reservations for {user.fullName}.</p>
+      </header>
 
-      {error && <p className="banner error">{error}</p>}
+      {error && <p className="alert error">{error}</p>}
+      {loading && <LoadingState label="Fetching your bookings…" />}
 
-      {queried && !loading && (
+      {!loading && (
         <>
-          <h2 className="section-title">Upcoming</h2>
+          <h2 className="subhead">Upcoming</h2>
           {upcoming.length === 0 ? (
-            <p className="muted">No upcoming bookings.</p>
+            <p className="muted">No upcoming bookings. <Link to="/app/book">Book a suite</Link></p>
           ) : (
-            <ul className="booking-list">
+            <div className="booking-list">
               {upcoming.map((booking) => (
-                <li key={booking.id}>
+                <article key={booking.id} className="booking-item">
                   <div>
-                    <strong>{booking.meetingTitle}</strong>
+                    <h3>{booking.meetingTitle}</h3>
                     <p>
                       {booking.roomName} · {formatWhen(booking)}
+                    </p>
+                    <p className="muted small">
+                      {booking.status} · {booking.paymentMethod} · ${booking.amount} ·{' '}
+                      {booking.paymentReference}
                     </p>
                   </div>
                   <button
                     type="button"
-                    className="btn small danger"
+                    className="btn ghost sm danger"
                     onClick={() => handleCancel(booking)}
                   >
                     Cancel
                   </button>
-                </li>
+                </article>
               ))}
-            </ul>
+            </div>
           )}
 
           {past.length > 0 && (
             <>
-              <h2 className="section-title">Past</h2>
-              <ul className="booking-list muted-list">
+              <h2 className="subhead">Past / cancelled</h2>
+              <div className="booking-list">
                 {past.map((booking) => (
-                  <li key={booking.id}>
+                  <article key={booking.id} className="booking-item is-past">
                     <div>
-                      <strong>{booking.meetingTitle}</strong>
+                      <h3>{booking.meetingTitle}</h3>
                       <p>
                         {booking.roomName} · {formatWhen(booking)}
                       </p>
+                      <p className="muted small">{booking.status}</p>
                     </div>
-                    <span className="chip">Cannot cancel</span>
-                  </li>
+                    <span className="chip">
+                      {booking.status === 'CANCELLED' ? 'Cancelled' : 'Cannot cancel'}
+                    </span>
+                  </article>
                 ))}
-              </ul>
+              </div>
             </>
           )}
         </>
       )}
-    </section>
+    </div>
   )
 }

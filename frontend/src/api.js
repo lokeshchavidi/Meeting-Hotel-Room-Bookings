@@ -1,12 +1,23 @@
 const API_BASE = '/api';
 
+function getToken() {
+  return localStorage.getItem('steins_token');
+}
+
 async function request(path, options = {}) {
+  const headers = {
+    'Content-Type': 'application/json',
+    ...(options.headers || {}),
+  };
+
+  const token = getToken();
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
   const response = await fetch(`${API_BASE}${path}`, {
-    headers: {
-      'Content-Type': 'application/json',
-      ...(options.headers || {}),
-    },
     ...options,
+    headers,
   });
 
   if (response.status === 204) {
@@ -26,6 +37,12 @@ async function request(path, options = {}) {
   return data;
 }
 
+export const authApi = {
+  register: (payload) => request('/auth/register', { method: 'POST', body: JSON.stringify(payload) }),
+  login: (payload) => request('/auth/login', { method: 'POST', body: JSON.stringify(payload) }),
+  me: () => request('/auth/me'),
+};
+
 export const roomsApi = {
   list: () => request('/rooms'),
   create: (room) => request('/rooms', { method: 'POST', body: JSON.stringify(room) }),
@@ -35,8 +52,20 @@ export const roomsApi = {
 
 export const bookingsApi = {
   create: (booking) => request('/bookings', { method: 'POST', body: JSON.stringify(booking) }),
+  mine: () => request('/bookings/mine'),
   byDate: (date) => request(`/bookings?date=${encodeURIComponent(date)}`),
   byBookedBy: (name) => request(`/bookings?bookedBy=${encodeURIComponent(name)}`),
   bookers: () => request('/bookings/bookers'),
   cancel: (id) => request(`/bookings/${id}`, { method: 'DELETE' }),
+};
+
+export const adminApi = {
+  dashboard: () => request('/admin/dashboard'),
+  bookings: (status) =>
+    request(status ? `/admin/bookings?status=${encodeURIComponent(status)}` : '/admin/bookings'),
+  updateStatus: (id, status) =>
+    request(`/admin/bookings/${id}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    }),
 };

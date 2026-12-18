@@ -1,5 +1,6 @@
 package com.hotelroom.dto;
 
+import com.hotelroom.model.PaymentMethod;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
@@ -10,9 +11,6 @@ public class BookingRequest {
 
     @NotNull(message = "Room id is required")
     private Long roomId;
-
-    @NotBlank(message = "Booked by is required")
-    private String bookedBy;
 
     @NotBlank(message = "Meeting title is required")
     private String meetingTitle;
@@ -26,20 +24,17 @@ public class BookingRequest {
     @NotNull(message = "End time is required")
     private LocalTime endTime;
 
+    @NotNull(message = "Payment method is required")
+    private PaymentMethod paymentMethod;
+
+    private String paymentDetails;
+
     public Long getRoomId() {
         return roomId;
     }
 
     public void setRoomId(Long roomId) {
         this.roomId = roomId;
-    }
-
-    public String getBookedBy() {
-        return bookedBy;
-    }
-
-    public void setBookedBy(String bookedBy) {
-        this.bookedBy = bookedBy;
     }
 
     public String getMeetingTitle() {
@@ -72,5 +67,21 @@ public class BookingRequest {
 
     public void setEndTime(LocalTime endTime) {
         this.endTime = endTime;
+    }
+
+    public PaymentMethod getPaymentMethod() {
+        return paymentMethod;
+    }
+
+    public void setPaymentMethod(PaymentMethod paymentMethod) {
+        this.paymentMethod = paymentMethod;
+    }
+
+    public String getPaymentDetails() {
+        return paymentDetails;
+    }
+
+    public void setPaymentDetails(String paymentDetails) {
+        this.paymentDetails = paymentDetails;
     }
 }
