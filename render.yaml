@@ -12,11 +12,10 @@ databases:
 services:
   - type: web
     name: steins-api
-    runtime: java
+    runtime: docker
     plan: free
     rootDir: backend
-    buildCommand: mvn -DskipTests clean package
-    startCommand: java -Dserver.port=$PORT -jar target/meeting-room-booking-1.0.0.jar
+    dockerfilePath: ./Dockerfile
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
