@@ -1,4 +1,6 @@
-const API_BASE = '/api';
+// Local: Vite proxies /api → localhost:8080
+// Render: set VITE_API_BASE_URL=https://YOUR-API.onrender.com/api
+const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 
 function getToken() {
   return localStorage.getItem('steins_token');

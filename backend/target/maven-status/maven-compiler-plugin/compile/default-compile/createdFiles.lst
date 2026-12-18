@@ -28,6 +28,7 @@ com\hotelroom\security\SecurityConfig.class
 com\hotelroom\controller\AdminController.class
 com\hotelroom\repository\BookingRepository.class
 com\hotelroom\controller\RoomController.class
+com\hotelroom\config\DatabaseUrlConfig.class
 com\hotelroom\service\RoomService.class
 com\hotelroom\model\PaymentMethod.class
 com\hotelroom\model\Role.class
@@ -36,6 +37,7 @@ com\hotelroom\dto\AuthResponse.class
 com\hotelroom\config\WebConfig$1.class
 com\hotelroom\service\AuthService.class
 com\hotelroom\dto\DayScheduleResponse.class
+com\hotelroom\config\DatabaseUrlConfig$ParsedUrl.class
 com\hotelroom\dto\PaymentGatewayResponse.class
 com\hotelroom\service\BookingService.class
 com\hotelroom\MeetingRoomBookingApplication.class

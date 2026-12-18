@@ -1,0 +1,43 @@
+# Render Blueprint — optional one-click structure.
+# You can also create services manually in the dashboard (see DEPLOY-RENDER.md).
+#
+# After connecting the repo: Dashboard → New → Blueprint → select this repo.
+
+databases:
+  - name: steins-db
+    plan: free
+    databaseName: steins
+    user: steins
+
+services:
+  - type: web
+    name: steins-api
+    runtime: java
+    plan: free
+    rootDir: backend
+    buildCommand: mvn -DskipTests clean package
+    startCommand: java -Dserver.port=$PORT -jar target/meeting-room-booking-1.0.0.jar
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DATABASE_URL
+        fromDatabase:
+          name: steins-db
+          property: connectionString
+      - key: APP_JWT_SECRET
+        generateValue: true
+      - key: APP_CORS_ORIGINS
+        sync: false
+        # Set this AFTER frontend exists, e.g. https://steins-frontend.onrender.com
+
+  - type: web
+    name: steins-frontend
+    runtime: static
+    plan: free
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false
+        # Set to https://steins-api.onrender.com/api after API is live
